@@ -1,0 +1,52 @@
+<x-app>
+
+
+    <x-slot:title>Departement</x-slot:title>
+
+    @if (session('success'))
+        <div class="alert alert-success" role="alert">
+            {{session('success')}}
+        </div>
+
+    @endif
+
+    <a class="btn btn-primary mb-3" href="{{ route('departement.create')}}" role="button">Create Departement</a>
+
+    <table class="table table-bordered border-dark table-hover">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    @foreach ($departements as $departements)
+        
+    
+    
+    <tr>
+        <th scope="row">{{ $loop->iteration }}</th>
+        <td>{{ $departements -> name}}</td>
+        <td>
+           
+          <a class="btn btn-warning" href="{{ route('departement.destroy', $departements)}}" role="button">Edit</a>
+
+
+          <form method="POST" action="{{ route('departement.destroy', $departements) }}" class="d-inline">
+        @csrf
+
+        @method('delete')
+
+              <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+          </form>
+
+        </td>
+    </tr>
+    @endforeach
+
+  </tbody>
+</table>
+
+</x-app>

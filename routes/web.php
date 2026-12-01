@@ -1,15 +1,15 @@
 <?php
 
+use App\Http\Controllers\DepartementController;
+use App\Http\Controllers\LecturerController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 use function Laravel\Prompts\title;
 
-Route::get('/', function () {
-    return view('welcome');
-});
 
 
+Route::get('/', [StudentController::class, 'index'])->name('student.index');
 Route::get('/student', [StudentController::class, 'index'])->name('student.index');
 
 Route::get('/student/create', [StudentController::class, 'create'])->name('student.create');
@@ -22,4 +22,5 @@ Route::put('/student/{student}', [StudentController::class, 'update'])->name('st
 
 Route::delete('/student/{student}', [StudentController::class, 'destroy'])->name('student.destroy');
 
-
+Route::resource('departement', DepartementController::class);
+Route::resource('lecturer', LecturerController::class);
